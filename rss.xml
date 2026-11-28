@@ -7,6 +7,7 @@
     <language>en-us</language>
     <lastBuildDate>Sat, 28 Nov 2026 19:08:47 +0000</lastBuildDate>
     <atom:link href="https://silahfoundation.com/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
     <item>
       <title>Annual Education, Clean Water &amp; Orphan Welfare Report</title>
       <link>https://silahfoundation.com/news/annual-education-water-report-2026.html</link>
