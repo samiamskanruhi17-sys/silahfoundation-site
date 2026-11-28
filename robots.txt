@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://silahfoundation.com/sitemap.xml
+Sitemap: https://silahfoundation.com/rss.xml
