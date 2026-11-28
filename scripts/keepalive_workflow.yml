@@ -1,0 +1,28 @@
+# Optional 24/7 Cloud Cron (runs even when your PC is OFF)
+# To activate: In GitHub repo -> Add file -> Create new file -> name it `.github/workflows/keepalive.yml` and paste this content.
+name: Auto Keepalive & IndexNow Freshness (silahfoundation.com)
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh sitemap & rss timestamps daily and ping IndexNow
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          RFC=$(date -u "+%a, %d %b %Y %H:%M:%S +0000")
+          sed -i "0,/<lastmod>[0-9-]*<\/lastmod>/s//<lastmod>$TODAY<\/lastmod>/" sitemap.xml
+          sed -i "s|<lastBuildDate>.*</lastBuildDate>|<lastBuildDate>$RFC</lastBuildDate>|" rss.xml
+          git config user.name "Auto Institutional Bot"
+          git config user.email "bot@silahfoundation.com"
+          if ! git diff --quiet; then
+            git add sitemap.xml rss.xml
+            git commit -m "chore(keepalive): refresh daily sitemap/rss ($TODAY)"
+            git push
+            curl -fsS -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json" -d '{"host":"silahfoundation.com","key":"silahfoundation2026indexnow","keyLocation":"https://silahfoundation.com/silahfoundation2026indexnow.txt","urlList":["https://silahfoundation.com/","https://silahfoundation.com/news.html","https://silahfoundation.com/sitemap.xml","https://silahfoundation.com/rss.xml"]}' || true
+          fi
