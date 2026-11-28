@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Silah Foundation &mdash; Official News &amp; Relief Dispatches</title>
+    <link>https://silahfoundation.com/</link>
+    <description>Humanitarian field updates, education appeals, and clean water reports.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 28 Nov 2026 19:08:47 +0000</lastBuildDate>
+    <atom:link href="https://silahfoundation.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Annual Education, Clean Water &amp; Orphan Welfare Report</title>
+      <link>https://silahfoundation.com/news/annual-education-water-report-2026.html</link>
+      <guid isPermaLink="true">https://silahfoundation.com/news/annual-education-water-report-2026.html</guid>
+      <pubDate>Sat, 28 Nov 2026 19:08:47 +0000</pubDate>
+      <description>Impact report covering community classrooms, clean water installations, and family relief appeals.</description>
+    </item>
+  </channel>
+</rss>
